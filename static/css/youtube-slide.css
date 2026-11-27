@@ -1,0 +1,63 @@
+/* =========================================================
+   YOUTUBE SLIDE - paste at the very bottom of property_detail.css
+   (after your media query blocks: none of them touch these classes)
+   ========================================================= */
+
+/* Thumbnail + play button. A <button> so it works with keyboard and screen readers. */
+.swiper-slide .yt-facade {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: none;
+    background-color: #000;
+    cursor: pointer;
+}
+
+/* (the thumbnail <img> is already sized by your .swiper-slide img rule) */
+
+/* The play button in the middle, in your gold */
+.swiper-slide .yt-play {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 4.5rem;
+    height: 3.2rem;
+    background-color: rgba(23, 23, 21, 0.8);
+    border: 1px solid #C9AF6E;
+    border-radius: 0.8rem;
+    color: #C9AF6E;
+    font-size: 1.4rem;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.swiper-slide .yt-facade:hover .yt-play,
+.swiper-slide .yt-facade:focus-visible .yt-play {
+    background-color: #C9AF6E;
+    color: #111;
+    transform: translate(-50%, -50%) scale(1.05);
+}
+
+/* The real player, created by the script when the thumbnail is clicked */
+.swiper-slide iframe.yt-frame {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+
+/* ---------- 480px and below: small phones ---------- */
+@media (max-width: 480px) {
+
+    .swiper-slide .yt-play {
+        width: 3.5rem;
+        height: 2.6rem;
+        font-size: 1.1rem;
+    }
+}

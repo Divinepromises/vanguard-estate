@@ -18,7 +18,7 @@
     
     <div class="detail-container">
         <div class="grp1">
-            <h2 class="prop-name">{{ property.title }}</h1>
+            <h2 class="prop-name">{{ property.title }}</h2>
             <p class="prop-loc">{{ property.full_location }}</p>
         </div>
 
@@ -42,6 +42,14 @@
                         <div class="swiper-slide">
                             {% if item.media_type == 'image' %}
                                 <img src="{{ item.file.url }}" alt="Property Media">
+                            {% elif item.media_type == 'youtube' %}
+                                {% if item.youtube_id %}
+                                <!-- Thumbnail + play button. The real player is only created when it is clicked (see script below) -->
+                                <button type="button" class="yt-facade" data-embed="{{ item.youtube_embed_url }}" aria-label="Play video">
+                                    <img src="{{ item.youtube_thumbnail }}" alt="Video thumbnail">
+                                    <span class="yt-play"><i class="fa-solid fa-play"></i></span>
+                                </button>
+                                {% endif %}
                             {% else %}
                                 <video controls>
                                     <source src="{{ item.file.url }}" type="video/mp4">
@@ -61,6 +69,7 @@
                 <p>{{ property.description }}</p>
             </div>
         </div>
+    </div>
 
     <!-- Swiper JS Script -->
     <script src="{% static 'js/swiper-bundle.min.js' %}"></script>
@@ -72,6 +81,41 @@
                 nextEl: '.swiper-button-next',
                 prevEl: '.swiper-button-prev',
             },
+        });
+
+        // ----- Video handling inside the slider -----
+        const slider = document.querySelector('.myPropertySlider');
+
+        // 1. Click on a YouTube thumbnail -> create the real player in its place.
+        //    One listener on the whole slider (event delegation) also works for the
+        //    copies of slides that Swiper makes when loop: true.
+        slider.addEventListener('click', function (e) {
+            const facade = e.target.closest('.yt-facade');
+            if (!facade) return;
+
+            const frame = document.createElement('iframe');
+            frame.className = 'yt-frame';
+            frame.src = facade.dataset.embed;
+            frame.title = 'Property video';
+            frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+            frame.allowFullscreen = true;
+            frame.referrerPolicy = 'strict-origin-when-cross-origin';   // YouTube needs the referrer (avoids "Error 153")
+
+            facade.style.display = 'none';   // hide the thumbnail
+            facade.after(frame);             // player goes right after it
+        });
+
+        // 2. Sliding to another slide stops whatever is playing.
+        swiper.on('slideChange', function () {
+            // YouTube: remove the player (this stops the sound) and show the thumbnail again
+            slider.querySelectorAll('iframe.yt-frame').forEach(function (frame) {
+                frame.previousElementSibling.style.display = '';
+                frame.remove();
+            });
+            // Uploaded videos: just pause them
+            slider.querySelectorAll('video').forEach(function (video) {
+                video.pause();
+            });
         });
     </script>
     

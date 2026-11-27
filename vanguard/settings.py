@@ -16,19 +16,27 @@ import cloudinary
 import cloudinary.uploader
 import cloudinary.utils
 import dj_database_url
+from django.core.exceptions import ImproperlyConfigured
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
+
+
+def require_env(name):
+    """Read a secret from an environment variable.
+    If it is missing, stop with a clear message instead of silently using a fallback."""
+    value = os.environ.get(name)
+    if not value:
+        raise ImproperlyConfigured(f"Missing environment variable: {name}")
+    return value
 
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = os.environ.get(
-    'SECRET_KEY',
-    'django-insecure-42gb=(wqw84a&vjcg@+0qotbyiyl=bh$#8d1zxib&z^4*_!eo!',
-)
+# It must come from an environment variable, never from the code.
+SECRET_KEY = require_env('SECRET_KEY')
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = os.environ.get('DEBUG', 'False').lower() == 'true'
@@ -177,3 +185,7 @@ STORAGES = {
         'BACKEND': 'whitenoise.storage.CompressedStaticFilesStorage',
     },
 }
+
+
+# YouTube embeds need the referrer to be sent (avoids "Error 153")
+SECURE_REFERRER_POLICY = "strict-origin-when-cross-origin"
