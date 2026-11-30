@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="{% static 'css/swiper-bundle.min.css' %}">
     <!-- own css -->
     <link rel="stylesheet" href="{% static 'css/property_detail.css' %}">
+    <link rel="stylesheet" href="{% static 'css/youtube-slide.css' %}">
 
 {% endblock %}
 
@@ -97,7 +98,7 @@
             frame.className = 'yt-frame';
             frame.src = facade.dataset.embed;
             frame.title = 'Property video';
-            frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+            frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen';
             frame.allowFullscreen = true;
             frame.referrerPolicy = 'strict-origin-when-cross-origin';   // YouTube needs the referrer (avoids "Error 153")
 
