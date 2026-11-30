@@ -5,6 +5,8 @@ from urllib.parse import parse_qs, urlparse
 from django.core.exceptions import ValidationError
 from django.db import models
 
+from .storage import PropertyMediaStorage
+
 NIGERIA_STATES = [
     ('Abia', 'Abia'),
     ('Adamawa', 'Adamawa'),
@@ -68,6 +70,7 @@ class Property(models.Model):
     is_available = models.BooleanField(default=True, help_text="Is the property available for sale?")
     created_at = models.DateTimeField(auto_now_add=True)
 
+    file = models.FileField(upload_to='property_media/',storage=PropertyMediaStorage(),blank=True,help_text="Upload an image or video (leave empty for a YouTube link)",)
     class Meta:
         verbose_name_plural = "Properties"
 
