@@ -70,7 +70,7 @@ class Property(models.Model):
     is_available = models.BooleanField(default=True, help_text="Is the property available for sale?")
     created_at = models.DateTimeField(auto_now_add=True)
 
-    file = models.FileField(upload_to='property_media/',storage=PropertyMediaStorage(),blank=True,help_text="Upload an image or video (leave empty for a YouTube link)",)
+    
     class Meta:
         verbose_name_plural = "Properties"
 
@@ -92,6 +92,7 @@ class PropertyMedia(models.Model):
     file = models.FileField(
         upload_to='property_media/',
         blank=True,
+        storage=PropertyMediaStorage(),
         help_text="Upload an image or video (leave empty for a YouTube link)",
     )
     youtube_url = models.URLField(
