@@ -171,9 +171,9 @@ MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
 
 # --- CLOUDINARY & WHITENOISE STORAGES CONFIGURATION ---
 CLOUDINARY_STORAGE = {
-    'CLOUD_NAME': os.environ.get('CLOUDINARY_CLOUD_NAME', 'r7jeevdk'),
-    'API_KEY': os.environ.get('CLOUDINARY_API_KEY', '316861432515863'),
-    'API_SECRET': os.environ.get('CLOUDINARY_API_SECRET', 'XU7kNSL0yGsrWDHv86tLSqo0Hiw'),
+    'CLOUD_NAME': require_env('CLOUDINARY_CLOUD_NAME'),
+    'API_KEY': require_env('CLOUDINARY_API_KEY'),
+    'API_SECRET': require_env('CLOUDINARY_API_SECRET'),
     'SECURE': True,
 }
 
@@ -189,3 +189,15 @@ STORAGES = {
 
 # YouTube embeds need the referrer to be sent (avoids "Error 153")
 SECURE_REFERRER_POLICY = "strict-origin-when-cross-origin"
+
+
+# Show errors (with the full "Traceback") in the Render log.
+# Without this, Django hides them when DEBUG is off, so a 500 leaves no clue.
+LOGGING = {
+    "version": 1,
+    "disable_existing_loggers": False,
+    "handlers": {
+        "console": {"class": "logging.StreamHandler"},
+    },
+    "root": {"handlers": ["console"], "level": "WARNING"},
+}
